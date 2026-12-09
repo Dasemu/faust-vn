@@ -25,6 +25,8 @@ vnpipe = { git = "https://github.com/Dasemu/vnpipe.git", branch = "development" 
 
 [tool.ruff]
 line-length = 100
+# .github/scripts/version.py is the shared version-bot script, kept verbatim.
+extend-exclude = [".github"]
 target-version = "py312"
 
 [tool.ruff.lint]
