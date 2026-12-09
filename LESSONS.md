@@ -30,8 +30,8 @@ Recurring problems and what worked. Read before starting; add an entry when a mi
   character description and swapping only the "Expression and pose" sentence. Identity stays
   close enough (same costume/face); poll `query_tasks` only after ~90 s (a call returns the
   full result in about 1 minute).
-- CI commits a VERSION bump to `development` after every push, so a later push is rejected:
-  `git fetch` and merge `origin/development` before pushing again.
+- `version-bot` commits a VERSION bump after every merge into `development` or `main`, so a local
+  branch may be behind: `git fetch` and merge the base branch before pushing again.
 - GitHub remote is `Dasemu/faust-vn` (vnpipe: `Dasemu/vnpipe`). The `gh` OAuth token lacks the
   `workflow` scope, so HTTPS pushes touching `.github/workflows` are rejected: push over SSH
   (`git push git@github.com:Dasemu/<repo>.git <branch>`) or run `gh auth refresh -s workflow`.

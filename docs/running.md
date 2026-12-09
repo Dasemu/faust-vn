@@ -207,9 +207,8 @@ and commit the updated lockfile.
 ## 6. Releases (CI)
 
 `.github/workflows/release.yml` builds Windows, Linux, macOS, web and the signed APK.
-- Push to `development` or a manual run: builds are kept as workflow artifacts (7 days).
-- Merge `development` into `main`: `version.yml` bumps the version, then `release.yml`
-  publishes the GitHub release `vMAJOR.MINOR.PATCH` with desktop and web files (and the APK when signing is configured).
+- Every merge into `main` is tagged `vMAJOR.MINOR.PATCH` by `version.yml`; each tag triggers `release.yml`, which
+  publishes the GitHub release with desktop and web files (and the APK when signing is configured).
 - The APK needs the `ANDROID_KEYSTORE_B64` repository secret
   (`base64 -w0 android.keystore | gh secret set ANDROID_KEYSTORE_B64`); without it the
   Android build is skipped.
